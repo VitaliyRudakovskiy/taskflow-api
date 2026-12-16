@@ -1,0 +1,7 @@
+# SQLite
+tasks.db
+tasks.db-wal
+tasks.db-shm
+*.db
+*.db-wal
+*.db-shm
