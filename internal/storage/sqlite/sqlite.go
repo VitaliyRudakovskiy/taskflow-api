@@ -10,7 +10,7 @@ import (
 	_ "modernc.org/sqlite"
 )
 
-//go:embed migrations/001_init.sql
+//go:embed migrations/*.sql
 var migrationsFS embed.FS
 
 const dsn = "file:tasks.db?pragma=busy_timeout(5000)&pragma=journal_mode(WAL)&pragma=foreign_keys(1)"
