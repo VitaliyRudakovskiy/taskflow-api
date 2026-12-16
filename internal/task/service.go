@@ -6,15 +6,15 @@ import (
 	"time"
 )
 
-type TaskService struct {
+type Service struct {
 	repo TaskRepository
 }
 
-func NewTaskService(repo TaskRepository) *TaskService {
-	return &TaskService{repo: repo}
+func NewService(repo TaskRepository) *Service {
+	return &Service{repo: repo}
 }
 
-func (s *TaskService) Create(ctx context.Context, in CreateTaskInput) (Task, error) {
+func (s *Service) Create(ctx context.Context, in CreateTaskInput) (Task, error) {
 	if err := in.Validate(); err != nil {
 		return Task{}, err
 	}
@@ -35,7 +35,7 @@ func (s *TaskService) Create(ctx context.Context, in CreateTaskInput) (Task, err
 	return created, nil
 }
 
-func (s *TaskService) List(ctx context.Context) ([]Task, error) {
+func (s *Service) List(ctx context.Context) ([]Task, error) {
 	tasks, err := s.repo.List(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("list tasks: %w", err)
@@ -43,7 +43,7 @@ func (s *TaskService) List(ctx context.Context) ([]Task, error) {
 	return tasks, nil
 }
 
-func (s *TaskService) GetByID(ctx context.Context, id int64) (Task, error) {
+func (s *Service) GetByID(ctx context.Context, id int64) (Task, error) {
 	if id <= 0 {
 		return Task{}, ErrInvalidID
 	}
@@ -56,7 +56,7 @@ func (s *TaskService) GetByID(ctx context.Context, id int64) (Task, error) {
 	return t, nil
 }
 
-func (s *TaskService) Update(ctx context.Context, id int64, in UpdateTaskInput) (Task, error) {
+func (s *Service) Update(ctx context.Context, id int64, in UpdateTaskInput) (Task, error) {
 	if id <= 0 {
 		return Task{}, ErrInvalidID
 	}
@@ -83,7 +83,7 @@ func (s *TaskService) Update(ctx context.Context, id int64, in UpdateTaskInput) 
 	return updated, nil
 }
 
-func (s *TaskService) Delete(ctx context.Context, id int64) error {
+func (s *Service) Delete(ctx context.Context, id int64) error {
 	if id <= 0 {
 		return ErrInvalidID
 	}

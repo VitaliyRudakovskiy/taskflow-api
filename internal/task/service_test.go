@@ -58,7 +58,7 @@ func (r *fakeRepo) Delete(ctx context.Context, id int64) error {
 // --- тесты ---
 
 func TestServiceCreate_DefaultsStatusToTodo(t *testing.T) {
-	svc := NewTaskService(newFakeRepo())
+	svc := NewService(newFakeRepo())
 	got, err := svc.Create(context.Background(), CreateTaskInput{Title: "  Test  "})
 	if err != nil {
 		t.Fatal(err)
@@ -72,7 +72,7 @@ func TestServiceCreate_DefaultsStatusToTodo(t *testing.T) {
 }
 
 func TestServiceCreate_EmptyTitle(t *testing.T) {
-	svc := NewTaskService(newFakeRepo())
+	svc := NewService(newFakeRepo())
 	_, err := svc.Create(context.Background(), CreateTaskInput{Title: "   "})
 	if !errors.Is(err, ErrTitleRequired) {
 		t.Fatalf("want ErrTitleRequired, got %v", err)
@@ -80,7 +80,7 @@ func TestServiceCreate_EmptyTitle(t *testing.T) {
 }
 
 func TestServiceGetByID_NotFound(t *testing.T) {
-	svc := NewTaskService(newFakeRepo())
+	svc := NewService(newFakeRepo())
 	_, err := svc.GetByID(context.Background(), 42)
 	if !errors.Is(err, ErrNotFound) {
 		t.Fatalf("want ErrNotFound, got %v", err)
@@ -88,7 +88,7 @@ func TestServiceGetByID_NotFound(t *testing.T) {
 }
 
 func TestServiceGetByID_InvalidID(t *testing.T) {
-	svc := NewTaskService(newFakeRepo())
+	svc := NewService(newFakeRepo())
 	_, err := svc.GetByID(context.Background(), 0)
 	if !errors.Is(err, ErrInvalidID) {
 		t.Fatalf("want ErrInvalidID, got %v", err)
@@ -97,7 +97,7 @@ func TestServiceGetByID_InvalidID(t *testing.T) {
 
 func TestServiceUpdate_PreservesCreatedAt(t *testing.T) {
 	ctx := context.Background()
-	svc := NewTaskService(newFakeRepo())
+	svc := NewService(newFakeRepo())
 
 	created, _ := svc.Create(ctx, CreateTaskInput{Title: "orig"})
 	time.Sleep(10 * time.Millisecond)
@@ -118,7 +118,7 @@ func TestServiceUpdate_PreservesCreatedAt(t *testing.T) {
 }
 
 func TestServiceDelete_NotFound(t *testing.T) {
-	svc := NewTaskService(newFakeRepo())
+	svc := NewService(newFakeRepo())
 	err := svc.Delete(context.Background(), 999)
 	if !errors.Is(err, ErrNotFound) {
 		t.Fatalf("want ErrNotFound, got %v", err)
