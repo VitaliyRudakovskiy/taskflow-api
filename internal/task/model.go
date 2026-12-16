@@ -14,6 +14,7 @@ const (
 var ErrNotFound = errors.New("task not found")
 var ErrStatusInvalid = errors.New("status is invalid")
 var ErrTitleRequired = errors.New("title is required")
+var ErrInvalidID = errors.New("id is invalid")
 
 type Task struct {
 	ID          int64     `json:"id"`
