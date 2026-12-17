@@ -67,7 +67,7 @@ func (s *Service) Update(ctx context.Context, id int64, in UpdateTaskInput) (Tas
 
 	existing, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		return Task{}, ErrNotFound
+		return Task{}, fmt.Errorf("get task for update: %w", err)
 	}
 
 	existing.Title = in.Title

@@ -40,7 +40,7 @@ func (r *TaskRepository) Create(ctx context.Context, t task.Task) (task.Task, er
 }
 
 func (r *TaskRepository) List(ctx context.Context) ([]task.Task, error) {
-	q := `SELECT title, description, status, created_at, updated_at
+	q := `SELECT id, title, description, status, created_at, updated_at
 	  		FROM tasks ORDER BY created_at DESC, id DESC`
 
 	rows, err := r.db.QueryContext(ctx, q)
@@ -54,7 +54,7 @@ func (r *TaskRepository) List(ctx context.Context) ([]task.Task, error) {
 		var t task.Task
 		var createdAt, updatedAt string
 
-		err := rows.Scan(&t.ID, &t.Title, &t.Description, &t.Status, &t.CreatedAt, &t.UpdatedAt)
+		err := rows.Scan(&t.ID, &t.Title, &t.Description, &t.Status, &createdAt, &updatedAt)
 		if err != nil {
 			return nil, fmt.Errorf("scan task: %w", err)
 		}
